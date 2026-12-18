@@ -98,6 +98,7 @@ export default function TravelerDashboard() {
   ].filter((b) => b.value > 0) : [];
   const maxBreak = Math.max(1, ...breakdown.map((b) => b.value));
   const buffer = focus?.budget != null && p ? focus.budget - p.estimated_total : null;
+  const fuelPct = focus?.budget && p ? Math.min(100, Math.max(0, Math.round((p.estimated_total / focus.budget) * 100))) : null;
 
   const stats = focus ? [
     {
@@ -207,9 +208,10 @@ export default function TravelerDashboard() {
                   <p className="mt-1 text-sm text-ink-500">Add flights, stays, and activities to build your day-by-day plan.</p>
                 </div>
               ) : (
-                <ol className="mt-2 divide-y divide-brand-100">
+                <ol className="relative mt-2 divide-y divide-brand-100 before:absolute before:bottom-6 before:left-[76px] before:top-6 before:border-l-2 before:border-dashed before:border-brand-200 sm:before:left-[92px]">
                   {dayItems.map((i) => (
-                    <li key={i.id} className="flex gap-4 py-4 sm:gap-6">
+                    <li key={i.id} className="tf-rise relative flex gap-4 py-4 sm:gap-6" style={{ animationDelay: `${dayItems.indexOf(i) * 80}ms` }}>
+                      <span className="absolute left-[70px] top-6 z-10 h-3.5 w-3.5 rounded-full border-[3px] border-brand-500 bg-white sm:left-[86px]" aria-hidden="true" />
                       <span className="w-14 shrink-0 pt-0.5 font-mono text-sm font-bold text-brand-600">{fmtTime(i.start_time)}</span>
                       <div className="min-w-0 flex-1">
                         <p className="font-bold text-ink-900">{i.title}</p>
@@ -240,6 +242,18 @@ export default function TravelerDashboard() {
                       {fmtMoney(p.estimated_total, p.currency)} planned
                       {buffer != null && <> · {buffer >= 0 ? `${fmtMoney(buffer, focus.currency)} buffer` : `${fmtMoney(-buffer, focus.currency)} over budget`}</>}
                     </p>
+                    {fuelPct != null && (
+                      <div className="mt-4">
+                        <div className="flex justify-between font-mono text-[11px] font-bold tracking-widest text-ink-500">
+                          <span>⛽ BUDGET FUEL</span><span className={fuelPct > 100 ? "text-red-600" : "text-brand-600"}>{fuelPct}% USED</span>
+                        </div>
+                        <div className="mt-1.5 h-3 overflow-hidden rounded-full border border-brand-200 bg-brand-50">
+                          <div className={`h-full rounded-full transition-all duration-1000 ${fuelPct > 90 ? "bg-red-400" : "bg-gradient-to-r from-brand-300 to-brand-500"}`}
+                            style={{ width: `${fuelPct}%` }} />
+                        </div>
+                        <div className="mt-1 flex justify-between text-[10px] font-bold text-ink-500"><span>E</span><span>½</span><span>FULL</span></div>
+                      </div>
+                    )}
                     {breakdown.length === 0 ? (
                       <p className="mt-4 text-sm text-ink-500">No costed items yet — add prices to your itinerary stops.</p>
                     ) : (
@@ -300,15 +314,27 @@ export default function TravelerDashboard() {
           {/* Saved trips */}
           <h2 className="mb-3 mt-8 text-lg font-extrabold text-ink-900">Your trips</h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {data.trips.slice(0, 6).map((t) => (
+            {data.trips.slice(0, 6).map((t, idx) => (
               <Link key={t.id} href={`/traveler/trips/${t.id}`}
-                className={`rounded-3xl border bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] ${t.id === focus.id ? "border-brand-500" : "border-brand-200"}`}>
-                <p className="truncate text-lg font-extrabold text-ink-900">{t.destination}</p>
-                <p className="mt-0.5 truncate text-sm text-ink-500">
-                  {fmtRange(t)} · {t.duration_days} days{t.travel_style ? ` · ${t.travel_style}` : ""}
-                </p>
-                <p className="truncate text-sm text-ink-500">{t.title}</p>
-                <div className="mt-3"><Badge value={t.status} /></div>
+                className={`tf-tilt tf-rise relative overflow-hidden rounded-3xl border bg-white shadow-card ${t.id === focus.id ? "border-brand-500" : "border-brand-200"}`}
+                style={{ animationDelay: `${idx * 80}ms` }}>
+                <div className="flex items-start justify-between gap-3 px-5 pt-5">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] font-bold tracking-[0.25em] text-brand-600">BOARDING PASS · TF-{String(idx + 1).padStart(3, "0")}</p>
+                    <p className="mt-1 truncate text-xl font-extrabold text-ink-900">{t.destination}</p>
+                    <p className="mt-0.5 truncate text-sm text-ink-500">
+                      {fmtRange(t)} · {t.duration_days} days{t.travel_style ? ` · ${t.travel_style}` : ""}
+                    </p>
+                    <p className="truncate text-sm text-ink-500">{t.title}</p>
+                  </div>
+                  <span className="tf-stamp shrink-0 rounded-md border-2 border-brand-500 px-2 py-0.5 font-mono text-[10px] font-extrabold tracking-widest text-brand-600"
+                    style={{ animationDelay: `${400 + idx * 140}ms` }}>{t.status.replace(/_/g, " ")}</span>
+                </div>
+                <div className="tf-perforation mx-4 mt-4" />
+                <div className="flex items-center justify-between px-5 py-3.5">
+                  <Badge value={t.status} />
+                  <div className="tf-barcode h-8 w-20 opacity-70" aria-hidden="true" />
+                </div>
               </Link>
             ))}
           </div>
