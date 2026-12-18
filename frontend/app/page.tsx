@@ -180,7 +180,7 @@ export default function LandingPage() {
       </div>
 
       {/* Boarding-pass destinations */}
-      <section className="mx-auto max-w-7xl px-6 pt-16">
+      <section className="tf-reveal mx-auto max-w-7xl px-6 pt-16">
         <h2 className="text-center text-3xl font-bold tracking-tight text-ink-900">Pick a destination, we handle the route</h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-ink-500">Seeded starter trips with honest budgets — tap one to start planning.</p>
         <div className="mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 lg:grid lg:grid-cols-5 lg:overflow-visible">
@@ -291,7 +291,7 @@ export default function LandingPage() {
       </section>
 
       {/* Features */}
-      <section className="mx-auto max-w-7xl px-6 py-16">
+      <section className="tf-reveal mx-auto max-w-7xl px-6 py-16">
         <h2 className="text-center text-3xl font-bold tracking-tight text-ink-900">Everything a real tour platform needs</h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
@@ -304,8 +304,28 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section className="tf-reveal mx-auto max-w-3xl px-6 pb-16">
+        <h2 className="text-center text-3xl font-bold tracking-tight text-ink-900">Before you take off</h2>
+        <p className="mx-auto mt-2 max-w-xl text-center text-ink-500">Straight answers, no fine print.</p>
+        <div className="mt-8 space-y-3">
+          {faqs.map((f, i) => (
+            <div key={f.q} className={`overflow-hidden rounded-2xl border bg-white shadow-card transition ${openFaq === i ? "tf-faq-open border-brand-300" : "border-brand-200"}`}>
+              <button onClick={() => setOpenFaq(openFaq === i ? -1 : i)} aria-expanded={openFaq === i}
+                className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left font-bold text-ink-900 active:bg-brand-50">
+                {f.q}
+                <span className="tf-faq-chev shrink-0 text-brand-600">⌄</span>
+              </button>
+              <div className="tf-faq-body"><div>
+                <p className="px-5 pb-5 text-sm leading-6 text-ink-500">{f.a}</p>
+              </div></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* CTA */}
-      <section className="mx-auto max-w-7xl px-6 pb-20">
+      <section className="tf-reveal mx-auto max-w-7xl px-6 pb-20">
         <div className="rounded-3xl bg-gradient-to-r from-brand-500 to-brand-900 shadow-card px-8 py-14 text-center">
           <h2 className="text-3xl font-bold text-white">Your next trip starts here</h2>
           <p className="mx-auto mt-2 max-w-md text-brand-100">Create an account, plan a trip in minutes, and travel with a safety net.</p>
@@ -320,8 +340,30 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 py-8 text-center text-sm text-ink-500">
-        TourFlow AI — personalized dynamic tour planning &amp; tour operations platform.
+      <footer className="bg-ink-900 text-brand-100">
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-3">
+          <div>
+            <p className="text-xl font-extrabold text-white">TourFlow <span className="text-brand-300">AI</span></p>
+            <p className="mt-2 max-w-xs text-sm leading-6">Personalized dynamic tour planning &amp; tour operations — trips that adapt when plans break.</p>
+          </div>
+          <div className="text-sm">
+            <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-brand-300">TRAVEL</p>
+            <ul className="mt-3 space-y-2">
+              <li><Link href="/register" className="hover:text-white hover:underline">Plan a trip</Link></li>
+              <li><Link href="/login" className="hover:text-white hover:underline">My dashboard</Link></li>
+              <li><Link href="/register" className="hover:text-white hover:underline">Seeded destinations</Link></li>
+            </ul>
+          </div>
+          <div className="text-sm">
+            <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-brand-300">OPERATE</p>
+            <ul className="mt-3 space-y-2">
+              <li><Link href="/operator" className="hover:text-white hover:underline">Operator console</Link></li>
+              <li><Link href="/login" className="hover:text-white hover:underline">Log in</Link></li>
+              <li><Link href="/register" className="hover:text-white hover:underline">Create account</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="border-t border-white/10 py-5 text-center font-mono text-[11px] tracking-[0.25em]">HOME ✈ ANYWHERE · TOURFLOW AI</div>
       </footer>
     </div>
   );
