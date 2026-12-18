@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { AuthProvider, RequireAuth, useAuth } from "@/components/AuthProvider";
+import Logo from "@/components/Logo";
 import { useApi, Notification } from "./_shared";
 
 const NAV = [
@@ -67,7 +68,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       {/* desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 hidden w-64 flex-col bg-slate-900 lg:flex">
         <div className="px-5 pb-4 pt-6">
-          <p className="text-lg font-bold tracking-tight text-white">TourFlow AI</p>
+          <Logo size={44} dark />
           <p className="mt-0.5 text-xs font-semibold uppercase tracking-widest text-brand-100/70">Operator Console</p>
         </div>
         <div className="flex-1 overflow-y-auto">{navList}</div>

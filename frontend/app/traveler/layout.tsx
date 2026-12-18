@@ -3,6 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AuthProvider, RequireAuth, useAuth } from "@/components/AuthProvider";
+import Logo from "@/components/Logo";
 
 const nav = [
   { href: "/traveler", label: "Dashboard", icon: "🏠" },
@@ -47,9 +48,7 @@ function Shell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen bg-slate-50">
       {/* Mobile top bar */}
       <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
-        <Link href="/traveler" className="text-lg font-extrabold tracking-tight text-ink-900">
-          TourFlow <span className="text-brand-600">AI</span>
-        </Link>
+        <Link href="/traveler" aria-label="TourFlow AI dashboard"><Logo size={40} /></Link>
         <button
           onClick={() => setOpen(!open)}
           className="rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-ink-700"
@@ -65,9 +64,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="mx-auto flex max-w-7xl">
         {/* Desktop sidebar */}
         <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-ink-900 p-5 lg:flex">
-          <Link href="/traveler" className="px-2 text-xl font-extrabold tracking-tight text-white">
-            TourFlow <span className="text-brand-300">AI</span>
-          </Link>
+          <Link href="/traveler" className="px-2" aria-label="TourFlow AI dashboard"><Logo size={46} dark /></Link>
           <nav className="mt-8 flex-1 space-y-1">{links}</nav>
           <div className="border-t border-white/10 pt-4">
             <div className="flex items-center gap-3 px-1">
