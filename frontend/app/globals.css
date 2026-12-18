@@ -75,3 +75,12 @@ body {
   .tf-reveal { opacity: 1; transform: none; transition: none; }
   .tf-pulse-dot, .tf-bar-anim { animation: none !important; }
 }
+
+/* ---- Hero floating collage ---- */
+.tf-hero-card { transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s; will-change: transform; }
+a:hover > .tf-hero-card, div:hover > .tf-hero-card { transform: translateY(-6px) rotate(0deg) scale(1.04); box-shadow: 0 24px 48px -18px rgba(18,59,54,.35); }
+a:active > .tf-hero-card { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .tf-hero-card { transition: none; }
+  a:hover > .tf-hero-card, div:hover > .tf-hero-card { transform: none; }
+}

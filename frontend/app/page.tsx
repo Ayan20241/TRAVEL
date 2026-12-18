@@ -19,6 +19,12 @@ const destinations = [
   { city: "Rome", code: "FCO", price: "₹11,000", tag: "History", rot: "2deg" },
   { city: "Dubai", code: "DXB", price: "₹15,000", tag: "Explorer", rot: "-1.5deg" },
 ];
+const heroCards = [
+  { city: "Paris", code: "CDG", price: "₹12,000", tag: "🏛️ Culture", art: "🗼", note: "Louvre · Seine · Le Marais", grad: "from-brand-300 via-brand-500 to-brand-900" },
+  { city: "Kyoto", code: "KIX", price: "₹10,000", tag: "🍜 Foodie", art: "⛩️", note: "Nishiki Market · tea house", grad: "from-brand-200 via-brand-300 to-brand-700" },
+  { city: "Bali", code: "DPS", price: "₹7,000", tag: "🌿 Relaxed", art: "🌴", note: "Ubud · rice fields · sunset", grad: "from-brand-500 via-brand-700 to-brand-900" },
+];
+
 const marquee = ["PARIS","KYOTO","BALI","ROME","DUBAI","LISBON","SEOUL","CAIRO","REYKJAVIK","MARRAKECH"];
 
 const features = [
@@ -116,6 +122,59 @@ export default function LandingPage() {
           </g>
         </svg>
         <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-14 text-center sm:pt-24">
+          {/* Floating destination collage (desktop sides, like a travel pinboard) */}
+          <div className="pointer-events-none absolute inset-0 z-20 hidden xl:block" aria-hidden="false">
+            <Link href="/register" className="tf-float pointer-events-auto absolute left-0 top-16 w-[205px] text-left" style={{ ["--tf-rot" as string]: "-4deg", animationDelay: "0s" }}>
+              <span className="tf-hero-card block overflow-hidden rounded-3xl border border-white/70 bg-white shadow-card">
+                <span className={`relative block bg-gradient-to-br ${heroCards[0].grad} px-5 pb-5 pt-4 text-white`}>
+                  <span className="absolute -right-2 -top-3 text-6xl opacity-30">{heroCards[0].art}</span>
+                  <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-brand-100">BOARDING PASS · {heroCards[0].code}</span>
+                  <span className="mt-6 block text-3xl font-extrabold">{heroCards[0].city}</span>
+                  <span className="mt-1 block text-xs text-brand-100">{heroCards[0].note}</span>
+                </span>
+                <span className="flex items-center justify-between px-5 py-3.5">
+                  <span><span className="block text-[10px] font-bold uppercase tracking-widest text-ink-500">From</span><b className="text-lg text-ink-900">{heroCards[0].price}</b></span>
+                  <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-700">{heroCards[0].tag}</span>
+                </span>
+              </span>
+            </Link>
+            <div className="tf-float pointer-events-auto absolute left-10 top-[355px]" style={{ ["--tf-rot" as string]: "2deg", animationDelay: "1.2s" }}>
+              <span className="tf-hero-card flex items-center gap-3 rounded-2xl border border-brand-200 bg-white/95 px-4 py-3 text-left shadow-card">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-lg text-white">✓</span>
+                <span><b className="block text-sm text-ink-900">Day 1 planned</b><span className="text-xs text-ink-500">4 stops · ₹4,300 costed</span></span>
+              </span>
+            </div>
+            <Link href="/register" className="tf-float pointer-events-auto absolute right-0 top-28 w-[205px] text-left" style={{ ["--tf-rot" as string]: "3.5deg", animationDelay: ".6s" }}>
+              <span className="tf-hero-card block overflow-hidden rounded-3xl border border-white/70 bg-white shadow-card">
+                <span className={`relative block bg-gradient-to-br ${heroCards[1].grad} px-5 pb-5 pt-4 text-white`}>
+                  <span className="absolute -right-2 -top-3 text-6xl opacity-30">{heroCards[1].art}</span>
+                  <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-brand-100">BOARDING PASS · {heroCards[1].code}</span>
+                  <span className="mt-6 block text-3xl font-extrabold">{heroCards[1].city}</span>
+                  <span className="mt-1 block text-xs text-brand-100">{heroCards[1].note}</span>
+                </span>
+                <span className="flex items-center justify-between px-5 py-3.5">
+                  <span><span className="block text-[10px] font-bold uppercase tracking-widest text-ink-500">From</span><b className="text-lg text-ink-900">{heroCards[1].price}</b></span>
+                  <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-700">{heroCards[1].tag}</span>
+                </span>
+              </span>
+            </Link>
+            <Link href="/register" className="tf-float pointer-events-auto absolute right-8 top-[330px] w-[190px] text-left" style={{ ["--tf-rot" as string]: "-2.5deg", animationDelay: "1.8s" }}>
+              <span className="tf-hero-card block overflow-hidden rounded-3xl border border-white/70 bg-white shadow-card">
+                <span className={`relative block bg-gradient-to-br ${heroCards[2].grad} px-5 pb-4 pt-4 text-white`}>
+                  <span className="absolute -right-2 -top-3 text-5xl opacity-30">{heroCards[2].art}</span>
+                  <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-brand-100">{heroCards[2].code} · {heroCards[2].tag}</span>
+                  <span className="mt-4 block text-2xl font-extrabold">{heroCards[2].city}</span>
+                </span>
+                <span className="flex items-center justify-between px-5 py-3">
+                  <b className="text-ink-900">{heroCards[2].price}</b>
+                  <span className="tf-barcode h-7 w-14 opacity-70" aria-hidden="true" />
+                </span>
+              </span>
+            </Link>
+            <div className="tf-float pointer-events-auto absolute right-24 top-[545px]" style={{ ["--tf-rot" as string]: "-1deg", animationDelay: ".3s" }}>
+              <span className="tf-hero-card block rounded-full border border-brand-200 bg-ink-900 px-4 py-2.5 text-xs font-bold text-white shadow-card">🍜 Foodie match · Kyoto ₹10,000</span>
+            </div>
+          </div>
           <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-ink-900 sm:text-6xl">
             Trips that plan themselves — and <span className="text-brand-600">adapt</span> when plans break
           </h1>
@@ -130,6 +189,27 @@ export default function LandingPage() {
           <p className="mt-4 text-sm text-ink-500">
             Run a tour business? <Link href="/operator" className="font-semibold text-brand-600 hover:underline">Open the operator console</Link>
           </p>
+
+          {/* Destination swipe row (phone/tablet hero collage) */}
+          <div className="-mx-6 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-3 text-left xl:hidden" aria-label="Starter destinations">
+            {heroCards.map((d, i) => (
+              <Link key={d.code} href="/register" className="tf-rise min-w-[200px] snap-center overflow-hidden rounded-3xl border border-white/70 bg-white shadow-card active:scale-[0.98]" style={{ animationDelay: `${i * 110}ms` }}>
+                <span className={`relative block bg-gradient-to-br ${d.grad} px-5 pb-4 pt-4 text-white`}>
+                  <span className="absolute -right-2 -top-3 text-5xl opacity-30">{d.art}</span>
+                  <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-brand-100">BOARDING PASS · {d.code}</span>
+                  <span className="mt-5 block text-2xl font-extrabold">{d.city}</span>
+                  <span className="mt-0.5 block text-xs text-brand-100">{d.note}</span>
+                </span>
+                <span className="flex items-center justify-between px-5 py-3">
+                  <b className="text-ink-900">{d.price}</b>
+                  <span className="rounded-full bg-brand-50 px-2.5 py-1 text-[11px] font-bold text-brand-700">{d.tag}</span>
+                </span>
+              </Link>
+            ))}
+            <div className="flex min-w-[170px] snap-center items-center rounded-3xl border border-dashed border-brand-300 bg-white/60 px-5 py-4">
+              <p className="text-sm text-ink-700"><b className="text-ink-900">✓ Day 1 planned</b><br /><span className="text-xs text-ink-500">4 stops · costed against your budget</span></p>
+            </div>
+          </div>
 
           {/* Planner preview (sample) */}
           <div className="tf-reveal mx-auto mt-14 max-w-4xl overflow-hidden rounded-3xl border border-brand-200 bg-white text-left shadow-card">
