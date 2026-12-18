@@ -1,18 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { Button, GhostButton, Card, Badge } from "@/components/ui";
 import Logo from "@/components/Logo";
-
-// Electric effect is hero-logo only; lazy-loaded, never SSR'd, static logo while loading.
-const ElectricLogo = dynamic(() => import("@/components/ElectricLogo"), {
-  ssr: false,
-  loading: () => (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src="/logo.svg" alt="TourFlow AI logo" className="absolute left-1/2 top-1/2 w-[62%] -translate-x-1/2 -translate-y-1/2 rounded-[22%]" />
-  ),
-});
 
 const steps = [
   { n: "01", icon: "🧭", title: "Discover", text: "Tell us where you want to go and what you love — history, food, adventure, slow mornings." },
@@ -184,32 +174,7 @@ export default function LandingPage() {
               <span className="tf-hero-card block rounded-full border border-brand-200 bg-ink-900 px-4 py-2.5 text-xs font-bold text-white shadow-card">🍜 Foodie match · Kyoto ₹10,000</span>
             </div>
           </div>
-          {/* Electric TF desk-globe logo (React Bits ElectricLogo, logo only) */}
-          <div className="relative z-10 mx-auto mt-2 aspect-square w-[min(82vw,400px)] overflow-hidden rounded-[2rem] border border-brand-700/40 bg-gradient-to-br from-brand-900 via-[#0E332D] to-[#081F1B] shadow-card sm:w-[400px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo-electric.svg" alt="" aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-[22%] opacity-95" />
-            <div className="absolute inset-0">
-              <ElectricLogo
-                src="/logo-electric.svg"
-                color="#E4EEEA"
-                glowColor="#3E8E7E"
-                scale={0.82}
-                strands={5}
-                bend={0.6}
-                crackle={1.5}
-                arcs={1}
-                speed={2.5}
-                thickness={1.8}
-                glow={1.3}
-                intensity={1.25}
-                fill={0.25}
-                interactive
-                theme="dark"
-              />
-            </div>
-            <p className="pointer-events-none absolute inset-x-0 bottom-3 text-center font-mono text-[10px] font-bold tracking-[0.3em] text-brand-200/80">TOURFLOW AI · HOVER / TAP</p>
-          </div>
-          <h1 className="mx-auto mt-10 max-w-3xl text-4xl font-extrabold tracking-tight text-ink-900 sm:text-6xl">
+          <h1 className="mx-auto mt-2 max-w-3xl text-4xl font-extrabold tracking-tight text-ink-900 sm:text-6xl">
             Trips that plan themselves — and <span className="text-brand-600">adapt</span> when plans break
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-500">
