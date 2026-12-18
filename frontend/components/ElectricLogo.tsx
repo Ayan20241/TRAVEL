@@ -2,7 +2,7 @@
 
 /**
  * ElectricLogo — React Bits (https://reactbits.dev/animations/electric-logo),
- * adapted to TypeScript for TourFlow. Used ONLY for the hero logo.
+ * adapted to TypeScript for TourFlow. Used ONLY inside the nav logo mark.
  * Falls back to the static logo image when WebGL2 is unavailable.
  */
 
