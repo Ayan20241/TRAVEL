@@ -22,7 +22,7 @@ const features = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-slate-50">
       {/* Nav */}
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
         <Link href="/" className="text-xl font-extrabold tracking-tight text-ink-900">
@@ -32,14 +32,14 @@ export default function LandingPage() {
           <Link href="/operator" className="hidden text-sm font-medium text-ink-500 hover:text-ink-900 sm:block">
             Operator console
           </Link>
-          <Link href="/login"><GhostButton>Log in</GhostButton></Link>
-          <Link href="/register"><Button>Get started</Button></Link>
+          <Link href="/login"><GhostButton className="rounded-full px-5">Log in</GhostButton></Link>
+          <Link href="/register"><Button className="rounded-full px-5">Get started</Button></Link>
         </div>
       </nav>
 
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-white" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-100 via-slate-50 to-slate-50" />
         <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-14 text-center sm:pt-24">
           <Badge value="HACKATHON PS ID 7" />
           <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-ink-900 sm:text-6xl">
@@ -50,8 +50,8 @@ export default function LandingPage() {
             Discover, personalize, price, book — then let the disruption engine handle the chaos.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/register"><Button className="px-7 py-3 text-base">Start planning free</Button></Link>
-            <Link href="/login"><GhostButton className="px-7 py-3 text-base">Log in</GhostButton></Link>
+            <Link href="/register"><Button className="rounded-full px-8 py-3.5 text-base shadow-card">Start planning free →</Button></Link>
+            <Link href="/login"><GhostButton className="rounded-full px-8 py-3.5 text-base">Log in</GhostButton></Link>
           </div>
           <p className="mt-4 text-sm text-ink-500">
             Run a tour business? <Link href="/operator" className="font-semibold text-brand-600 hover:underline">Open the operator console</Link>
@@ -65,7 +65,7 @@ export default function LandingPage() {
         <p className="mx-auto mt-2 max-w-xl text-center text-ink-500">One journey, from inspiration to home again.</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((s) => (
-            <Card key={s.n} className="relative">
+            <Card key={s.n} className="relative shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-300">
               <span className="text-4xl font-extrabold text-brand-100">{s.n}</span>
               <h3 className="mt-2 text-lg font-bold text-ink-900">{s.title}</h3>
               <p className="mt-1 text-sm text-ink-500">{s.text}</p>
@@ -95,7 +95,7 @@ export default function LandingPage() {
         <h2 className="text-center text-3xl font-bold tracking-tight text-ink-900">Everything a real tour platform needs</h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <Card key={f.title}>
+            <Card key={f.title} className="shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-300">
               <div className="text-3xl">{f.icon}</div>
               <h3 className="mt-3 text-lg font-bold text-ink-900">{f.title}</h3>
               <p className="mt-1 text-sm text-ink-500">{f.text}</p>
@@ -106,15 +106,15 @@ export default function LandingPage() {
 
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-6 pb-20">
-        <div className="rounded-3xl bg-gradient-to-r from-brand-600 to-brand-900 px-8 py-14 text-center">
+        <div className="rounded-3xl bg-gradient-to-r from-brand-500 to-brand-900 shadow-card px-8 py-14 text-center">
           <h2 className="text-3xl font-bold text-white">Your next trip starts here</h2>
           <p className="mx-auto mt-2 max-w-md text-brand-100">Create an account, plan a trip in minutes, and travel with a safety net.</p>
           <div className="mt-6 flex justify-center gap-4">
             <Link href="/register">
-              <button className="rounded-xl bg-white px-7 py-3 text-base font-semibold text-brand-700 shadow hover:bg-brand-50">Create account</button>
+              <button className="rounded-full bg-white px-8 py-3.5 text-base font-semibold text-brand-700 shadow hover:bg-brand-50">Create account</button>
             </Link>
             <Link href="/login">
-              <button className="rounded-xl border border-white/40 px-7 py-3 text-base font-semibold text-white hover:bg-white/10">Log in</button>
+              <button className="rounded-full border border-white/40 px-8 py-3.5 text-base font-semibold text-white hover:bg-white/10">Log in</button>
             </Link>
           </div>
         </div>
