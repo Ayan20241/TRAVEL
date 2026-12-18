@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button, GhostButton, Card, Badge } from "@/components/ui";
+import Logo from "@/components/Logo";
 
 const steps = [
   { n: "01", icon: "🧭", title: "Discover", text: "Tell us where you want to go and what you love — history, food, adventure, slow mornings." },
@@ -92,9 +93,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-slate-50">
       {/* Nav */}
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-        <Link href="/" className="text-xl font-extrabold tracking-tight text-ink-900">
-          TourFlow <span className="text-brand-600">AI</span>
-        </Link>
+        <Link href="/" aria-label="TourFlow AI home"><Logo size={44} /></Link>
         <div className="flex items-center gap-3">
           <Link href="/operator" className="hidden text-sm font-medium text-ink-500 hover:text-ink-900 sm:block">
             Operator console
@@ -423,7 +422,7 @@ export default function LandingPage() {
       <footer className="bg-ink-900 text-brand-100">
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 sm:grid-cols-3">
           <div>
-            <p className="text-xl font-extrabold text-white">TourFlow <span className="text-brand-300">AI</span></p>
+            <Logo size={48} dark />
             <p className="mt-2 max-w-xs text-sm leading-6">Personalized dynamic tour planning &amp; tour operations — trips that adapt when plans break.</p>
           </div>
           <div className="text-sm">

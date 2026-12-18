@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase";
 import { Button, Card, Input, Label } from "@/components/ui";
+import Logo from "@/components/Logo";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -36,9 +37,7 @@ export default function RegisterPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
       <Card className="w-full max-w-md shadow-card">
-        <Link href="/" className="text-lg font-extrabold tracking-tight text-ink-900">
-          TourFlow <span className="text-brand-600">AI</span>
-        </Link>
+        <Link href="/" aria-label="TourFlow AI home"><Logo size={44} /></Link>
         <h1 className="mt-4 text-2xl font-bold text-ink-900">Create your account</h1>
         <p className="mt-1 text-sm text-ink-500">Start planning personalized trips in minutes.</p>
         <form onSubmit={submit} className="mt-6 space-y-4">
