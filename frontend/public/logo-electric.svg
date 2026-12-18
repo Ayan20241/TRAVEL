@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="TourFlow desk globe logo">
+<defs>
+  <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#17473F"/><stop offset="1" stop-color="#0C2B27"/>
+  </linearGradient>
+  <radialGradient id="globe" cx="0.38" cy="0.32" r="0.85">
+    <stop offset="0" stop-color="#FBFBEF"/><stop offset="0.65" stop-color="#EEF1DC"/><stop offset="1" stop-color="#DCE8D2"/>
+  </radialGradient>
+  <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#5BC0BE"/><stop offset="1" stop-color="#2F7A6B"/>
+  </linearGradient>
+  <clipPath id="clip"><circle cx="252" cy="244" r="146"/></clipPath>
+</defs>
+<!-- orbit arc -->
+<path d="M96 330 A 178 178 0 0 1 392 118" fill="none" stroke="#A9CDB8" stroke-width="6" stroke-linecap="round"/>
+<circle cx="92" cy="338" r="10" fill="#E4EEEA"/>
+<!-- sparkle -->
+<path d="M150 58 L158 82 L182 90 L158 98 L150 122 L142 98 L118 90 L142 82 Z" fill="#5BC0BE"/>
+<circle cx="196" cy="66" r="5" fill="#A9CDB8"/>
+<!-- globe -->
+<circle cx="252" cy="244" r="146" fill="url(#globe)" stroke="#123B36" stroke-width="6"/>
+<g clip-path="url(#clip)">
+  <!-- lat/long guides -->
+  <g fill="none" stroke="#A9CDB8" stroke-width="3" opacity="0.65">
+    <ellipse cx="252" cy="244" rx="72" ry="146"/>
+    <ellipse cx="252" cy="244" rx="146" ry="58"/>
+    <path d="M106 244 H398"/>
+  </g>
+  <!-- continents: sage fill, teal outline -->
+  <g fill="#A9CDB8" stroke="#2F7A6B" stroke-width="6" stroke-linejoin="round">
+    <!-- North America -->
+    <path d="M128 196 Q122 158 158 140 Q196 120 228 138 Q252 152 238 176 Q224 196 196 192 Q178 214 152 216 Q130 216 128 196 Z"/>
+    <!-- South America -->
+    <path d="M196 262 Q226 246 244 268 Q254 292 236 324 Q220 350 204 338 Q188 322 190 292 Q190 272 196 262 Z"/>
+    <!-- Europe / Asia top right -->
+    <path d="M292 150 Q330 126 366 146 Q392 162 380 190 Q366 212 334 206 Q306 202 294 182 Q286 164 292 150 Z"/>
+    <!-- Africa -->
+    <path d="M300 228 Q332 214 352 238 Q362 268 344 300 Q328 326 310 312 Q294 296 294 262 Q294 238 300 228 Z"/>
+    <!-- Oceania -->
+    <path d="M352 330 Q378 320 390 338 Q394 356 374 362 Q354 364 348 348 Q346 336 352 330 Z"/>
+  </g>
+  <!-- gloss -->
+  <ellipse cx="196" cy="168" rx="62" ry="34" fill="#FFFFFF" opacity="0.35" transform="rotate(-24 196 168)"/>
+</g>
+<!-- TF -->
+<g fill="#123B36" stroke="#F2F3E4" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+<path transform="translate(200.99 348) scale(0.036133 -0.036133)" d="M10 1493H1386V1202H891V0H506V1202H10Z"/>
+<path transform="translate(252.46 348) scale(0.036133 -0.036133)" d="M188 1493H1227V1202H573V924H1188V633H573V0H188Z"/>
+</g>
+<!-- pin top-right -->
+<g>
+  <path d="M398 62 C372 62 354 82 354 106 C354 140 398 178 398 178 C398 178 442 140 442 106 C442 82 424 62 398 62 Z" fill="url(#pin)" stroke="#0C2B27" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="398" cy="106" r="17" fill="#E4EEEA"/>
+</g>
+<!-- stand -->
+<path d="M236 398 L268 398 L278 434 L226 434 Z" fill="#A9CDB8" stroke="#123B36" stroke-width="5" stroke-linejoin="round"/>
+<rect x="178" y="434" width="148" height="20" rx="10" fill="#3E8E7E" stroke="#123B36" stroke-width="5"/>
+</svg>
