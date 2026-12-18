@@ -208,6 +208,50 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Persona interactive demo */}
+      <section className="mx-auto max-w-7xl px-6 pt-20">
+        <div className="tf-reveal text-center">
+          <p className="font-mono text-[11px] font-bold tracking-[0.3em] text-brand-600">TRY IT · TAP A TRAVELLER</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-ink-900">Same city break, five different days</h2>
+          <p className="mx-auto mt-2 max-w-xl text-ink-500">Your travel style reshapes the whole plan — sample day below.</p>
+        </div>
+        <div className="tf-reveal mt-8 flex flex-wrap justify-center gap-2.5">
+          {personas.map((p) => (
+            <button key={p.id} onClick={() => setPersona(p)} aria-pressed={persona.id === p.id}
+              className={`tf-chip min-h-[48px] rounded-full border px-5 py-2.5 text-sm font-bold ${persona.id === p.id ? "border-brand-500 bg-brand-500 text-white shadow-card" : "border-brand-200 bg-white text-ink-700 hover:border-brand-300"}`}>
+              {p.label}
+            </button>
+          ))}
+        </div>
+        <div key={persona.id} className="tf-rise mx-auto mt-6 max-w-3xl overflow-hidden rounded-3xl border border-brand-200 bg-white shadow-card">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-brand-500 to-brand-900 px-6 py-4 text-white">
+            <p className="text-lg font-extrabold">{persona.city} · {persona.label}</p>
+            <p className="font-mono text-sm font-bold">Budget {persona.budget}</p>
+          </div>
+          <div className="space-y-1 px-6 py-4">
+            {persona.plan.map(([t, title, cost], i) => (
+              <div key={title} className="tf-rise flex items-baseline justify-between gap-3 border-b border-dashed border-brand-100 py-3 last:border-0" style={{ animationDelay: `${i * 90}ms` }}>
+                <p className="text-sm text-ink-700 sm:text-base"><b className="font-mono text-brand-700">{t}</b>&nbsp;&nbsp;{title}</p>
+                <b className="shrink-0 text-ink-900">{cost}</b>
+              </div>
+            ))}
+          </div>
+          <p className="bg-brand-50 px-6 py-3 text-center text-xs font-semibold text-ink-500">Sample day — your real plan is priced by the backend engine.</p>
+        </div>
+      </section>
+
+      {/* Stats band (seeded/honest) */}
+      <section className="mx-auto max-w-7xl px-6 pt-16">
+        <div className="tf-reveal grid grid-cols-2 gap-4 rounded-3xl border border-brand-200 bg-white px-6 py-8 text-center shadow-card lg:grid-cols-4">
+          {[["5","Seeded destinations"],["₹7,000","Lowest starter budget"],["6","Journey stages, end to end"],["3","Recovery ranks per disruption"]].map(([v, l]) => (
+            <div key={l}>
+              <p className="text-3xl font-extrabold text-brand-700 sm:text-4xl">{v}</p>
+              <p className="mt-1 text-xs font-bold uppercase tracking-widest text-ink-500">{l}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* How it works */}
       <section className="mx-auto max-w-7xl px-6 py-16">
         <h2 className="text-center text-3xl font-bold tracking-tight text-ink-900">How it works</h2>
