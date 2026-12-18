@@ -22,7 +22,7 @@ export default function Logo({
     <span className="inline-flex items-center gap-2.5">
       {electric ? (
         <span
-          className="relative shrink-0 overflow-hidden rounded-[22%] bg-gradient-to-br from-brand-900 via-[#0E332D] to-[#081F1B] shadow-sm"
+          className="relative shrink-0 rounded-[22%] bg-gradient-to-br from-brand-900 via-[#0E332D] to-[#081F1B] shadow-sm"
           style={{ width: size, height: size }}
           aria-hidden="true"
         >
@@ -32,24 +32,26 @@ export default function Logo({
             alt=""
             className="pointer-events-none absolute left-1/2 top-1/2 w-[86%] -translate-x-1/2 -translate-y-1/2"
           />
-          <span className="absolute inset-0">
+          {/* Overlay is 218% of the 44px tile so scale={0.45} traces at logo size, strands spilling around the mark */}
+          <span className="absolute left-1/2 top-1/2 z-10 h-[218%] w-[218%] -translate-x-1/2 -translate-y-1/2">
             <ElectricLogo
               src="/logo-electric.svg"
-              color="#E4EEEA"
-              glowColor="#3E8E7E"
-              scale={0.86}
-              strands={3}
-              bend={0.45}
-              crackle={1.1}
-              arcs={0.6}
-              speed={2}
-              thickness={1.1}
-              glow={0.9}
-              intensity={1}
-              fill={0.15}
-              cursorRadius={36}
-              cursorIntensity={0.7}
+              color="#ecc7ff"
+              glowColor="#000000"
+              scale={0.45}
+              strands={6}
+              bend={0.4}
+              crackle={1.15}
+              arcs={1.1}
+              speed={3}
               interactive
+              intensity={1.05}
+              glow={0.75}
+              thickness={1.1}
+              flicker={0.35}
+              fill={0.4}
+              cursorIntensity={0}
+              cursorRadius={40}
               theme="dark"
             />
           </span>
