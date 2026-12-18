@@ -64,7 +64,6 @@ export default function LandingPage() {
           </g>
         </svg>
         <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-14 text-center sm:pt-24">
-          <Badge value="HACKATHON PS ID 7" />
           <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-ink-900 sm:text-6xl">
             Trips that plan themselves — and <span className="text-brand-600">adapt</span> when plans break
           </h1>
