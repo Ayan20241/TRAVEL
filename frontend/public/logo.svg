@@ -45,7 +45,10 @@
   <ellipse cx="196" cy="168" rx="62" ry="34" fill="#FFFFFF" opacity="0.35" transform="rotate(-24 196 168)"/>
 </g>
 <!-- TF -->
-<text x="252" y="348" text-anchor="middle" font-family="'Arial Rounded MT Bold','DejaVu Sans',sans-serif" font-size="74" font-weight="900" font-style="normal" letter-spacing="1" fill="#123B36" stroke="#F2F3E4" stroke-width="6" paint-order="stroke">TF</text>
+<g fill="#123B36" stroke="#F2F3E4" stroke-width="6" paint-order="stroke" stroke-linejoin="round">
+<path transform="translate(200.99 348) scale(0.036133 -0.036133)" d="M10 1493H1386V1202H891V0H506V1202H10Z"/>
+<path transform="translate(252.46 348) scale(0.036133 -0.036133)" d="M188 1493H1227V1202H573V924H1188V633H573V0H188Z"/>
+</g>
 <!-- pin top-right -->
 <g>
   <path d="M398 62 C372 62 354 82 354 106 C354 140 398 178 398 178 C398 178 442 140 442 106 C442 82 424 62 398 62 Z" fill="url(#pin)" stroke="#0C2B27" stroke-width="6" stroke-linejoin="round"/>
