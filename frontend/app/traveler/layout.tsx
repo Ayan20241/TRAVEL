@@ -69,10 +69,17 @@ function Shell({ children }: { children: React.ReactNode }) {
             TourFlow <span className="text-brand-300">AI</span>
           </Link>
           <nav className="mt-8 flex-1 space-y-1">{links}</nav>
-          <div className="rounded-2xl bg-white/10 p-4">
-            <p className="truncate text-sm font-semibold text-white">{profile?.full_name || profile?.email}</p>
-            <p className="text-xs text-brand-200">{profile?.role}</p>
-            <button onClick={doSignOut} className="mt-2 text-sm font-semibold text-brand-200 hover:text-white hover:underline">
+          <div className="border-t border-white/10 pt-4">
+            <div className="flex items-center gap-3 px-1">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-200 text-sm font-extrabold text-ink-900">
+                {(profile?.full_name || profile?.email || "T").split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
+              </span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-white">{profile?.full_name || profile?.email}</p>
+                <p className="text-xs capitalize text-brand-200">{profile?.role?.toLowerCase()}</p>
+              </div>
+            </div>
+            <button onClick={doSignOut} className="mt-3 px-1 text-sm font-semibold text-brand-200 hover:text-white hover:underline">
               Sign out
             </button>
           </div>
