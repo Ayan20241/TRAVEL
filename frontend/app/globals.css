@@ -29,3 +29,29 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---- TourFlow travel creativity ---- */
+@keyframes tf-dash { to { stroke-dashoffset: -28; } }
+.tf-route-dash { animation: tf-dash 1.6s linear infinite; }
+@keyframes tf-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tf-marquee-track { animation: tf-marquee 36s linear infinite; will-change: transform; }
+.tf-marquee:hover .tf-marquee-track, .tf-marquee:active .tf-marquee-track { animation-play-state: paused; }
+@keyframes tf-float { 0%,100% { transform: translateY(0) rotate(var(--tf-rot,0deg)); } 50% { transform: translateY(-8px) rotate(var(--tf-rot,0deg)); } }
+.tf-float { animation: tf-float 5s ease-in-out infinite; }
+@keyframes tf-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.tf-rise { animation: tf-rise .7s cubic-bezier(.22,1,.36,1) both; }
+@keyframes tf-stamp { 0% { opacity: 0; transform: scale(1.6) rotate(-14deg); } 60% { opacity: 1; transform: scale(.94) rotate(-8deg); } 100% { opacity: 1; transform: scale(1) rotate(-8deg); } }
+.tf-stamp { animation: tf-stamp .55s cubic-bezier(.22,1,.36,1) both; }
+.tf-barcode {
+  background: repeating-linear-gradient(90deg,#123B36 0 2px,transparent 2px 5px,#123B36 5px 6px,transparent 6px 10px,#123B36 10px 13px,transparent 13px 16px);
+}
+.tf-perforation {
+  background-image: linear-gradient(90deg,#A9CDB8 55%,transparent 45%);
+  background-size: 12px 2px; background-repeat: repeat-x; height: 2px;
+}
+.tf-tilt { transition: transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s; }
+.tf-tilt:hover { transform: translateY(-5px) rotate(-.6deg); }
+.tf-tilt:active { transform: scale(.985); }
+@media (prefers-reduced-motion: reduce) {
+  .tf-route-dash,.tf-marquee-track,.tf-float,.tf-rise,.tf-stamp { animation: none !important; }
+}
