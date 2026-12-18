@@ -5,3 +5,27 @@
 :root {
   color-scheme: light;
 }
+
+body {
+  background-color: #E4EEEA;
+}
+
+::selection {
+  background: #A9CDB8;
+  color: #123B36;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #A9CDB8 transparent;
+}
+*::-webkit-scrollbar { width: 6px; height: 6px; }
+*::-webkit-scrollbar-thumb { background: #A9CDB8; border-radius: 999px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
