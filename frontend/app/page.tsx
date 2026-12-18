@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Button, GhostButton, Card, Badge } from "@/components/ui";
 
@@ -29,7 +30,58 @@ const features = [
   { icon: "📱", title: "Responsive everywhere", text: "A polished experience on desktop, tablet, and mobile — with real loading and error states." },
 ];
 
+
+const personas = [
+  { id: "foodie", label: "🍜 Foodie", city: "Kyoto", budget: "₹10,000", plan: [
+    ["09:00", "Nishiki Market tasting walk", "₹900"],
+    ["13:00", "Ramen alley lunch, chef's pick", "₹650"],
+    ["17:30", "Tea house ceremony", "₹1,200"],
+    ["20:00", "Pontocho Alley dinner crawl", "₹1,800"],
+  ]},
+  { id: "explorer", label: "🧭 Explorer", city: "Dubai", budget: "₹15,000", plan: [
+    ["08:00", "Old Dubai creek + souks", "₹500"],
+    ["12:30", "Desert safari pickup", "₹3,400"],
+    ["17:00", "Dune sunset + camp dinner", "₹2,100"],
+    ["21:00", "Marina night walk", "Free"],
+  ]},
+  { id: "relaxed", label: "🌿 Relaxed", city: "Bali", budget: "₹7,000", plan: [
+    ["09:30", "Slow breakfast, rice-field view", "₹450"],
+    ["11:00", "Ubud temple + gardens", "₹600"],
+    ["15:00", "Spa + pool afternoon", "₹1,500"],
+    ["18:30", "Sunset beach dinner", "₹1,100"],
+  ]},
+  { id: "culture", label: "🏛️ Culture", city: "Paris", budget: "₹12,000", plan: [
+    ["09:00", "Louvre, timed entry", "₹1,900"],
+    ["13:00", "Seine walk + book stalls", "Free"],
+    ["16:00", "Montmartre + Sacré-Cœur", "₹700"],
+    ["20:00", "Bistro dinner, Le Marais", "₹2,400"],
+  ]},
+  { id: "history", label: "📜 History", city: "Rome", budget: "₹11,000", plan: [
+    ["08:30", "Colosseum, early entry", "₹1,700"],
+    ["12:00", "Roman Forum walk", "₹900"],
+    ["15:30", "Trastevere lanes + gelato", "₹550"],
+    ["19:30", "Piazza Navona evening", "Free"],
+  ]},
+];
+
+const faqs = [
+  { q: "How does TourFlow build my itinerary?", a: "Tell it your destination, budget, dates and travel style. It assembles a day-by-day plan with stays, activities and transfers, then prices everything with a transparent breakdown before you book." },
+  { q: "What happens if my flight is delayed?", a: "The disruption engine checks every item in your itinerary, marks it broken, at-risk or unaffected, and ranks recovery options by cost and impact. You pick one tap — the itinerary rebuilds and the change is audit-logged." },
+  { q: "Are the prices real?", a: "Starter destinations show seeded sample budgets. Inside your trip, totals are recalculated by the backend pricing engine — the frontend never invents a number." },
+  { q: "Can I plan on my phone?", a: "Yes. The dashboard, itinerary timeline and budget view are built mobile-first with a bottom dock, swipeable cards and large tap targets." },
+  { q: "I run a tour business. Is there an operator side?", a: "Yes — the operator console monitors tours, disruptions, vendors and schedules from one dashboard, with role-based access." },
+];
+
 export default function LandingPage() {
+  const [persona, setPersona] = useState(personas[0]);
+  const [openFaq, setOpenFaq] = useState(0);
+  const [recovery, setRecovery] = useState(0);
+  useEffect(() => {
+    const els = document.querySelectorAll(".tf-reveal");
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("tf-in"); io.unobserve(e.target); } }), { threshold: 0.12 });
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Nav */}
@@ -78,6 +130,45 @@ export default function LandingPage() {
           <p className="mt-4 text-sm text-ink-500">
             Run a tour business? <Link href="/operator" className="font-semibold text-brand-600 hover:underline">Open the operator console</Link>
           </p>
+
+          {/* Planner preview (sample) */}
+          <div className="tf-reveal mx-auto mt-14 max-w-4xl overflow-hidden rounded-3xl border border-brand-200 bg-white text-left shadow-card">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-100 px-6 py-4">
+              <p className="flex items-center gap-2.5 font-bold text-ink-900">
+                <span className="tf-pulse-dot h-2.5 w-2.5 rounded-full bg-brand-500" />
+                Kyoto · 5 days · Foodie
+              </p>
+              <span className="rounded-full bg-brand-50 px-3 py-1 font-mono text-[11px] font-bold tracking-widest text-brand-700">SAMPLE PLAN</span>
+            </div>
+            <div className="grid gap-0 sm:grid-cols-[1.4fr_1fr]">
+              <div className="px-6 py-5">
+                <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-brand-600">DAY 1 · JOURNEY PATH</p>
+                <div className="mt-4 space-y-4 border-l-2 border-dashed border-brand-200 pl-5">
+                  {[["09:00","Arashiyama bamboo grove","₹400"],["13:00","Nishiki Market tasting walk","₹900"],["17:30","Tea house ceremony","₹1,200"],["20:00","Pontocho Alley dinner","₹1,800"]].map(([t, title, cost]) => (
+                    <div key={title} className="relative flex items-baseline justify-between gap-3">
+                      <span className="absolute -left-[27px] top-1 h-3 w-3 rounded-full border-2 border-white bg-brand-500 shadow" />
+                      <p className="text-sm text-ink-700"><b className="font-mono text-brand-700">{t}</b>&nbsp;&nbsp;{title}</p>
+                      <b className="text-sm text-ink-900">{cost}</b>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="border-t border-brand-100 bg-brand-50/60 px-6 py-5 sm:border-l sm:border-t-0">
+                <p className="font-mono text-[11px] font-bold tracking-[0.25em] text-brand-600">BUDGET FUEL</p>
+                <p className="mt-3 text-3xl font-extrabold text-ink-900">₹6,400 <span className="text-base font-semibold text-ink-500">/ ₹10,000</span></p>
+                <div className="mt-3 h-3 overflow-hidden rounded-full bg-white">
+                  <div className="tf-bar-anim h-full rounded-full bg-gradient-to-r from-brand-300 to-brand-500" style={{ width: "64%" }} />
+                </div>
+                <p className="mt-2 flex justify-between font-mono text-[11px] font-bold text-ink-500"><span>E</span><span>64% PLANNED</span><span>FULL</span></p>
+                <div className="mt-5 space-y-2 text-sm text-ink-700">
+                  <p className="flex justify-between"><span>🏨 Stay</span><b>₹2,800</b></p>
+                  <p className="flex justify-between"><span>🍜 Food</span><b>₹2,100</b></p>
+                  <p className="flex justify-between"><span>🎟️ Activities</span><b>₹1,500</b></p>
+                </div>
+                <Link href="/register" className="mt-5 block rounded-full bg-ink-900 py-3 text-center text-sm font-bold text-white transition hover:bg-brand-700 active:scale-[0.98]">Build mine like this →</Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
