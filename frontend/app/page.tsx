@@ -4,12 +4,12 @@ import Link from "next/link";
 import { Button, GhostButton, Card, Badge } from "@/components/ui";
 
 const steps = [
-  { n: "01", title: "Discover", text: "Tell us where you want to go and what you love — history, food, adventure, slow mornings." },
-  { n: "02", title: "Personalize", text: "AI recommends experiences matched to your budget, pace, and travel style." },
-  { n: "03", title: "Plan", text: "Build a day-by-day itinerary with flights, stays, activities, and transfers." },
-  { n: "04", title: "Price", text: "See a transparent cost breakdown — base, extras, discounts — before you commit." },
-  { n: "05", title: "Book", text: "Confirm your trip and keep every booking in one place." },
-  { n: "06", title: "Adapt", text: "Flight delayed? The engine analyzes impact and offers ranked recovery options instantly." },
+  { n: "01", icon: "🧭", title: "Discover", text: "Tell us where you want to go and what you love — history, food, adventure, slow mornings." },
+  { n: "02", icon: "🎯", title: "Personalize", text: "AI recommends experiences matched to your budget, pace, and travel style." },
+  { n: "03", icon: "🗓️", title: "Plan", text: "Build a day-by-day itinerary with flights, stays, activities, and transfers." },
+  { n: "04", icon: "🧾", title: "Price", text: "See a transparent cost breakdown — base, extras, discounts — before you commit." },
+  { n: "05", icon: "🎟️", title: "Book", text: "Confirm your trip and keep every booking in one place." },
+  { n: "06", icon: "🛟", title: "Adapt", text: "Flight delayed? The engine analyzes impact and offers ranked recovery options instantly." },
 ];
 
 const destinations = [
@@ -253,13 +253,13 @@ export default function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section className="mx-auto max-w-7xl px-6 py-16">
+      <section className="tf-reveal mx-auto max-w-7xl px-6 py-16">
         <h2 className="text-center text-3xl font-bold tracking-tight text-ink-900">How it works</h2>
         <p className="mx-auto mt-2 max-w-xl text-center text-ink-500">One journey, from inspiration to home again.</p>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((s) => (
             <Card key={s.n} className="relative shadow-card transition duration-300 hover:-translate-y-1 hover:border-brand-300">
-              <span className="text-4xl font-extrabold text-brand-100">{s.n}</span>
+              <div className="flex items-start justify-between"><span className="text-4xl">{s.icon}</span><span className="text-4xl font-extrabold text-brand-100">{s.n}</span></div>
               <h3 className="mt-2 text-lg font-bold text-ink-900">{s.title}</h3>
               <p className="mt-1 text-sm text-ink-500">{s.text}</p>
             </Card>
@@ -268,7 +268,7 @@ export default function LandingPage() {
       </section>
 
       {/* Disruption demo strip */}
-      <section className="bg-ink-900 py-16">
+      <section className="tf-reveal bg-ink-900 py-16">
         <div className="mx-auto max-w-7xl px-6">
           <h2 className="text-center text-3xl font-bold tracking-tight text-white">Built for the worst day of your trip</h2>
           <div className="mx-auto mt-8 max-w-3xl rounded-2xl bg-white/5 p-6 font-mono text-sm leading-7 text-slate-200">
@@ -276,9 +276,16 @@ export default function LandingPage() {
             <p className="text-slate-400">↓ impact analysis</p>
             <p>🔴 Airport transfer → <span className="text-red-300">BROKEN</span> &nbsp; 🟡 Hotel check-in → <span className="text-amber-300">AT RISK</span> &nbsp; 🟢 Dinner → <span className="text-emerald-300">UNAFFECTED</span></p>
             <p className="text-slate-400">↓ AI ranks feasible recovery options</p>
-            <p>✅ Move transfer later <span className="text-slate-400">(+₹800 · minor impact)</span></p>
-            <p>✅ Replace with express cab <span className="text-slate-400">(+₹1,500 · no impact)</span></p>
-            <p className="text-slate-400">↓ one tap → itinerary rebuilt, audit logged</p>
+            <div className="mt-2 space-y-2 font-sans">
+              {[["Move transfer later","+₹800 · minor impact"],["Replace with express cab","+₹1,500 · no impact"]].map(([label, meta], i) => (
+                <button key={label} onClick={() => setRecovery(i)} aria-pressed={recovery === i}
+                  className={`flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm font-semibold transition active:scale-[0.99] ${recovery === i ? "border-brand-300 bg-brand-500/20 text-white" : "border-white/15 bg-white/5 text-slate-200 hover:border-brand-300/60"}`}>
+                  <span>{recovery === i ? "✅" : "○"} {label}</span>
+                  <span className="shrink-0 font-mono text-xs text-slate-300">{meta}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mt-3 text-slate-400">↓ tap an option → itinerary rebuilt, audit logged</p>
           </div>
         </div>
       </section>
