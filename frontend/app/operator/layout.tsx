@@ -43,7 +43,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           onClick={() => setDrawer(false)}
           className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
             isActive(n.href)
-              ? "bg-brand-600 text-white shadow-sm"
+              ? "bg-brand-500 text-white shadow-sm"
               : "text-slate-300 hover:bg-slate-800 hover:text-white"
           }`}
         >

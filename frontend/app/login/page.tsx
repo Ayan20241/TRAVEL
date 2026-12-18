@@ -38,7 +38,7 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md shadow-card">
         <Link href="/" className="text-lg font-extrabold tracking-tight text-ink-900">
           TourFlow <span className="text-brand-600">AI</span>
         </Link>
@@ -56,7 +56,7 @@ export default function LoginPage() {
           {error && (
             <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>
           )}
-          <Button type="submit" disabled={busy} className="w-full py-3">
+          <Button type="submit" disabled={busy} className="w-full rounded-full py-3">
             {busy ? "Logging in…" : "Log in"}
           </Button>
         </form>
